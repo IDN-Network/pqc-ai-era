@@ -1,0 +1,25 @@
+"""Post-quantum cryptography building blocks (lattice-based).
+
+This package provides compact, readable reference implementations of
+lattice-based primitives used as running examples in the accompanying
+paper ``paper/main.md``:
+
+* :mod:`pqc.lwe`     - Regev LWE public-key encryption (plain LWE).
+* :mod:`pqc.ringlwe` - A Ring-LWE / Kyber-style CPA-secure KEM (toy).
+* :mod:`pqc.utils`   - Sampling, rounding and encoding helpers.
+
+The goal is clarity and testability for research, not production use or
+constant-time / side-channel resistance.
+"""
+
+from .lwe import LWEParams, RegevPKE
+from .ringlwe import RingLWEParams, RingLWEKEM
+
+__all__ = [
+    "LWEParams",
+    "RegevPKE",
+    "RingLWEParams",
+    "RingLWEKEM",
+]
+
+__version__ = "0.1.0"

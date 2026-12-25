@@ -1,0 +1,74 @@
+# pqc-ai-era
+
+**Post-Quantum Cryptography in the AI Era** — a research-and-implementation
+project studying whether machine learning can weaken the lattice
+assumptions behind NIST's post-quantum standards.
+
+This repository pairs a short research paper with compact, tested Python
+reference implementations and reproducible experiments.
+
+## What's inside
+
+| Path | Contents |
+|------|----------|
+| `paper/main.md` | The research paper: background, method, results, threat model, references. |
+| `src/pqc/lwe.py` | Regev (2005) LWE public-key encryption. |
+| `src/pqc/ringlwe.py` | Kyber-style Ring-LWE CPA-secure KEM (toy). |
+| `src/pqc/utils.py` | Sampling (uniform, CBD, Gaussian), rounding, encoding. |
+| `src/ml/lwe_attack.py` | Decision-LWE dataset + logistic-regression distinguisher. |
+| `experiments/benchmark.py` | Timing micro-benchmarks. |
+| `experiments/ml_attack_sweep.py` | Distinguisher advantage vs. dimension `n`. |
+| `tests/test_pqc.py` | Correctness tests for every primitive. |
+
+## Research question
+
+Shor's algorithm breaks RSA/ECC on a quantum computer, so the world is
+migrating to lattice-based schemes (ML-KEM, ML-DSA). Separately, ML has
+cracked open problems humans missed. **Does learning-based cryptanalysis
+threaten the lattice assumptions themselves?** We train distinguishers on
+the decision-LWE problem and measure their advantage over random guessing.
+
+**Finding:** the advantage stays at the noise floor (within ~0.01 of
+chance) across every dimension tested, consistent with LWE hardness. The
+genuine AI-era risk lives in
+*implementation side channels*, not the mathematics — see the paper's
+threat-model section.
+
+## Quickstart
+
+```bash
+pip install -r requirements.txt
+
+# 1. Verify all primitives are correct
+pytest -q
+
+# 2. Benchmark the schemes
+python experiments/benchmark.py
+
+# 3. Reproduce the ML-attack dimension sweep
+python experiments/ml_attack_sweep.py
+```
+
+### Minimal usage
+
+```python
+import sys; sys.path.insert(0, "src")
+from pqc import RingLWEKEM, RingLWEParams
+
+kem = RingLWEKEM(RingLWEParams.toy(), seed=0)
+kem.keygen()
+ciphertext, shared_a = kem.encapsulate()
+shared_b = kem.decapsulate(ciphertext)
+assert shared_a == shared_b   # both parties agree on a 256-bit key
+```
+
+## Status and scope
+
+These are **teaching/research** implementations: readable, seeded, and
+tested, but *not* constant-time and *not* hardened (the Ring-LWE KEM is
+CPA-only, without the Fujisaki–Okamoto transform). Do not use them to
+protect real data. For production, use a vetted ML-KEM/ML-DSA library.
+
+## License
+
+MIT — see `LICENSE`.
