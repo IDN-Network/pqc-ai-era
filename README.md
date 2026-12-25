@@ -15,9 +15,12 @@ reference implementations and reproducible experiments.
 | `src/pqc/lwe.py` | Regev (2005) LWE public-key encryption. |
 | `src/pqc/ringlwe.py` | Kyber-style Ring-LWE CPA-secure KEM (toy). |
 | `src/pqc/utils.py` | Sampling (uniform, CBD, Gaussian), rounding, encoding. |
+| `paper/frontier-survey.md` | Survey of 2025-2026 frontier encryption: ML-KEM, HQC, CKKS/TFHE, QKD, and the role of AI. |
 | `src/ml/lwe_attack.py` | Decision-LWE dataset + logistic-regression distinguisher. |
+| `src/pqc/lwe.py` | Also provides additively homomorphic XOR on LWE ciphertexts (`xor_ciphertexts`, `xor_many`). |
 | `experiments/benchmark.py` | Timing micro-benchmarks. |
 | `experiments/ml_attack_sweep.py` | Distinguisher advantage vs. dimension `n`. |
+| `experiments/homomorphic_noise_budget.py` | Decryption success vs. number of XORed ciphertexts (noise budget). |
 | `tests/test_pqc.py` | Correctness tests for every primitive. |
 
 ## Research question
@@ -47,6 +50,9 @@ python experiments/benchmark.py
 
 # 3. Reproduce the ML-attack dimension sweep
 python experiments/ml_attack_sweep.py
+
+# 4. Homomorphic XOR noise budget
+python experiments/homomorphic_noise_budget.py
 ```
 
 ### Minimal usage

@@ -92,3 +92,34 @@ class RegevPKE:
         """Decrypt a list of per-bit ciphertexts back into bytes."""
         bits = np.array([self._decrypt_bit(u, v) for (u, v) in ciphertext])
         return utils.bits_to_bytes(bits)
+
+    # -- homomorphic operations ---------------------------------------
+    def xor_ciphertexts(
+        self,
+        ct1: list[tuple[np.ndarray, int]],
+        ct2: list[tuple[np.ndarray, int]],
+    ) -> list[tuple[np.ndarray, int]]:
+        """Homomorphically XOR two bit-wise ciphertexts without the secret key.
+
+        LWE encryption is additively homomorphic: adding two ciphertexts
+        componentwise yields an encryption of the sum of the plaintext
+        *encodings*. Since ``2 * floor(q/2) = -1 (mod q)`` for odd ``q``,
+        the decoded result is the XOR of the bits, and the noise simply adds
+        up. Correctness holds while the accumulated noise stays below ``q/4``.
+        """
+        if len(ct1) != len(ct2):
+            raise ValueError("ciphertexts must encrypt the same number of bits")
+        q = self.params.q
+        return [
+            ((u1 + u2) % q, int((v1 + v2) % q))
+            for (u1, v1), (u2, v2) in zip(ct1, ct2)
+        ]
+
+    def xor_many(self, ciphertexts: list[list[tuple[np.ndarray, int]]]) -> list[tuple[np.ndarray, int]]:
+        """Homomorphically XOR an arbitrary number of ciphertexts."""
+        if not ciphertexts:
+            raise ValueError("need at least one ciphertext")
+        acc = ciphertexts[0]
+        for ct in ciphertexts[1:]:
+            acc = self.xor_ciphertexts(acc, ct)
+        return acc

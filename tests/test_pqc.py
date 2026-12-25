@@ -26,6 +26,34 @@ def test_regev_multiple_messages():
         assert pke.decrypt(pke.encrypt(msg)) == msg
 
 
+def test_homomorphic_xor_of_two_ciphertexts():
+    pke = RegevPKE(LWEParams.toy(), seed=5)
+    pke.keygen()
+    a, b = b"\x0f\xa5\x00\xff", b"\xf0\x5a\x3c\xff"
+    combined = pke.xor_ciphertexts(pke.encrypt(a), pke.encrypt(b))
+    assert pke.decrypt(combined) == bytes(x ^ y for x, y in zip(a, b))
+
+
+def test_homomorphic_xor_many():
+    pke = RegevPKE(LWEParams.toy(), seed=6)
+    pke.keygen()
+    msgs = [b"\x01\x02", b"\x10\x20", b"\x80\x40", b"\x03\x0c"]
+    expected = bytes(
+        msgs[0][i] ^ msgs[1][i] ^ msgs[2][i] ^ msgs[3][i] for i in range(2)
+    )
+    combined = pke.xor_many([pke.encrypt(m) for m in msgs])
+    assert pke.decrypt(combined) == expected
+
+
+def test_homomorphic_xor_length_mismatch():
+    import pytest
+
+    pke = RegevPKE(LWEParams.toy(), seed=7)
+    pke.keygen()
+    with pytest.raises(ValueError):
+        pke.xor_ciphertexts(pke.encrypt(b"\x00"), pke.encrypt(b"\x00\x00"))
+
+
 def test_ringlwe_kem_agreement():
     kem = RingLWEKEM(RingLWEParams.toy(), seed=3)
     kem.keygen()
