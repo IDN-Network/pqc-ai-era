@@ -12,6 +12,7 @@ The goal is clarity and testability for research, not production use or
 constant-time / side-channel resistance.
 """
 
+from .hybrid import combine_secrets
 from .lwe import LWEParams, RegevPKE
 from .ringlwe import RingLWEParams, RingLWEKEM
 
@@ -20,6 +21,7 @@ __all__ = [
     "RegevPKE",
     "RingLWEParams",
     "RingLWEKEM",
+    "combine_secrets",
 ]
 
 __version__ = "0.1.0"

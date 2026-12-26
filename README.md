@@ -16,6 +16,8 @@ reference implementations and reproducible experiments.
 | `src/pqc/ringlwe.py` | Kyber-style Ring-LWE CPA-secure KEM (toy). |
 | `src/pqc/utils.py` | Sampling (uniform, CBD, Gaussian), rounding, encoding. |
 | `paper/frontier-survey.md` | Survey of 2025-2026 frontier encryption: ML-KEM, HQC, CKKS/TFHE, QKD, and the role of AI. |
+| `paper/hybrid-kex.md` | Notes on hybrid classical plus post-quantum key exchange. |
+| `src/pqc/hybrid.py` | SHA-256 combiner for classical and post-quantum shared secrets. |
 | `src/ml/lwe_attack.py` | Decision-LWE dataset + logistic-regression distinguisher. |
 | `src/pqc/lwe.py` | Also provides additively homomorphic XOR on LWE ciphertexts (`xor_ciphertexts`, `xor_many`). |
 | `experiments/benchmark.py` | Timing micro-benchmarks. |
