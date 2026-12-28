@@ -14,6 +14,7 @@ reference implementations and reproducible experiments.
 | `paper/main.md` | The research paper: background, method, results, threat model, references. |
 | `src/pqc/lwe.py` | Regev (2005) LWE public-key encryption. |
 | `src/pqc/ringlwe.py` | Kyber-style Ring-LWE CPA-secure KEM (toy). |
+| `src/pqc/ntt.py` | Negacyclic NTT prototype for fast polynomial multiplication. |
 | `src/pqc/utils.py` | Sampling (uniform, CBD, Gaussian), rounding, encoding. |
 | `paper/frontier-survey.md` | Survey of 2025-2026 frontier encryption: ML-KEM, HQC, CKKS/TFHE, QKD, and the role of AI. |
 | `paper/hybrid-kex.md` | Notes on hybrid classical plus post-quantum key exchange. |

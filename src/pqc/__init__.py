@@ -6,6 +6,7 @@ paper ``paper/main.md``:
 
 * :mod:`pqc.lwe`     - Regev LWE public-key encryption (plain LWE).
 * :mod:`pqc.ringlwe` - A Ring-LWE / Kyber-style CPA-secure KEM (toy).
+* :mod:`pqc.ntt`     - Negacyclic NTT prototype for polynomial products.
 * :mod:`pqc.utils`   - Sampling, rounding and encoding helpers.
 
 The goal is clarity and testability for research, not production use or
@@ -14,6 +15,7 @@ constant-time / side-channel resistance.
 
 from .hybrid import combine_secrets
 from .lwe import LWEParams, RegevPKE
+from .ntt import NegacyclicNTT
 from .ringlwe import RingLWEParams, RingLWEKEM
 
 __all__ = [
@@ -22,6 +24,7 @@ __all__ = [
     "RingLWEParams",
     "RingLWEKEM",
     "combine_secrets",
+    "NegacyclicNTT",
 ]
 
 __version__ = "0.1.0"
