@@ -8,7 +8,9 @@ import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
 from ml.lwe_attack import run_experiment  # noqa: E402
-from pqc import LWEParams, RegevPKE, RingLWEKEM, RingLWEParams  # noqa: E402
+from ml.mlp import run_mlp_experiment  # noqa: E402
+from pqc import LWEParams, RegevPKE, RingLWEKEM, RingLWEParams, compress, decompress  # noqa: E402
+from pqc.compress import max_compression_error  # noqa: E402
 
 
 def test_regev_roundtrip():
@@ -93,3 +95,43 @@ def test_decision_lwe_no_advantage():
     # A secure-ish dimension should leave the linear distinguisher at chance.
     res = run_experiment(n=64, q=3329, sigma=3.0, num_samples=8000, seed=0)
     assert res["advantage"] < 0.05
+
+
+def test_compress_roundtrip_error_bound():
+    q, bits = 3329, 10
+    err = max_compression_error(bits, q)
+    # FIPS 203: the recovered value is within ceil(q / 2^{d+1}) of the original.
+    bound = (q + (1 << (bits + 1)) - 1) // (1 << (bits + 1))
+    assert err <= bound
+    for x in (0, 1, q // 2, q - 1):
+        y = compress(x, bits, q)
+        assert 0 <= y < (1 << bits)
+        recovered = decompress(y, bits, q)
+        diff = min(abs(recovered - x), q - abs(recovered - x))
+        assert diff <= bound
+
+
+def test_mlp_distinguisher_near_chance():
+    res = run_mlp_experiment(n=32, q=3329, sigma=3.0, num_samples=2000, seed=0)
+    assert res["advantage"] < 0.08
+
+
+def test_ntt_roundtrip_and_multiply():
+    from pqc import NegacyclicNTT
+
+    rng = np.random.default_rng(0)
+    transform = NegacyclicNTT()
+    left = [int(v) for v in rng.integers(0, transform.q, size=transform.n)]
+    right = [int(v) for v in rng.integers(0, transform.q, size=transform.n)]
+    assert transform.inverse(transform.forward(left)) == left
+
+    schoolbook = [0] * transform.n
+    for i, a in enumerate(left):
+        for j, b in enumerate(right):
+            k = i + j
+            if k < transform.n:
+                schoolbook[k] += a * b
+            else:
+                schoolbook[k - transform.n] -= a * b
+    expected = [c % transform.q for c in schoolbook]
+    assert transform.multiply(left, right) == expected

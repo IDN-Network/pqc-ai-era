@@ -6,5 +6,6 @@ that underpins post-quantum schemes?
 """
 
 from .lwe_attack import DecisionLWEDataset, LogisticDistinguisher
+from .mlp import MLPDistinguisher
 
-__all__ = ["DecisionLWEDataset", "LogisticDistinguisher"]
+__all__ = ["DecisionLWEDataset", "LogisticDistinguisher", "MLPDistinguisher"]
