@@ -232,7 +232,11 @@ pip install -r requirements.txt
 pytest -q                               # correctness of all primitives
 python experiments/benchmark.py         # timing micro-benchmarks
 python experiments/ml_attack_sweep.py   # decision-LWE advantage vs. n
+python experiments/mlp_attack.py        # MLP distinguisher baseline
 ```
+
+Related notes: `paper/hybrid-kex.md` (hybrid combiners), `paper/ml-dsa.md`
+(signature migration) and the compression maps in `src/pqc/compress.py`.
 
 All randomness is seeded; see `src/pqc/utils.get_rng`.
 

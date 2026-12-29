@@ -116,6 +116,20 @@ def test_mlp_distinguisher_near_chance():
     assert res["advantage"] < 0.08
 
 
+def test_constant_time_equal_and_hybrid_length():
+    from pqc.hybrid import combine_secrets
+    from pqc.utils import constant_time_equal
+
+    assert constant_time_equal(b"abcd", b"abcd")
+    assert not constant_time_equal(b"abcd", b"abce")
+    assert not constant_time_equal(b"ab", b"abc")
+    with __import__("pytest").raises(ValueError):
+        combine_secrets(b"short", b"also-short-enough-bytes")
+    mixed = combine_secrets(b"classical-secret!", b"postquantum-secret")
+    assert len(mixed) == 32
+    assert mixed == combine_secrets(b"classical-secret!", b"postquantum-secret")
+
+
 def test_ntt_roundtrip_and_multiply():
     from pqc import NegacyclicNTT
 

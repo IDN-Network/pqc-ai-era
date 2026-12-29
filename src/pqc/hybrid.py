@@ -36,6 +36,8 @@ def combine_secrets(
     """
     if not classical_secret or not pq_secret:
         raise ValueError("both classical and post-quantum secrets are required")
+    if len(classical_secret) < 16 or len(pq_secret) < 16:
+        raise ValueError("each hybrid secret must be at least 16 bytes")
     digest = hashlib.sha256()
     digest.update(classical_secret)
     digest.update(pq_secret)

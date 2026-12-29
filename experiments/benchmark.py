@@ -11,7 +11,7 @@ import time
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
-from pqc import LWEParams, RegevPKE, RingLWEKEM, RingLWEParams  # noqa: E402
+from pqc import LWEParams, NegacyclicNTT, RegevPKE, RingLWEKEM, RingLWEParams  # noqa: E402
 
 
 def _time(fn, repeats: int) -> float:
@@ -44,8 +44,17 @@ def bench_ringlwe(repeats: int = 50) -> dict:
             "encapsulate_ms": encaps_ms, "decapsulate_ms": decaps_ms}
 
 
+def bench_ntt(repeats: int = 20) -> dict:
+    transform = NegacyclicNTT()
+    poly = [i % transform.q for i in range(transform.n)]
+    forward_ms = _time(lambda: transform.forward(poly), repeats)
+    spectrum = transform.forward(poly)
+    inverse_ms = _time(lambda: transform.inverse(spectrum), repeats)
+    return {"scheme": "Negacyclic NTT", "forward_ms": forward_ms, "inverse_ms": inverse_ms}
+
+
 def main() -> None:
-    for result in (bench_regev(), bench_ringlwe()):
+    for result in (bench_regev(), bench_ringlwe(), bench_ntt()):
         scheme = result.pop("scheme")
         print(f"\n{scheme}")
         for op, ms in result.items():

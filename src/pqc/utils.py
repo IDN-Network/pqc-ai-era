@@ -65,3 +65,17 @@ def bits_to_bytes(bits: np.ndarray) -> bytes:
     """Inverse of :func:`bytes_to_bits`; length must be a multiple of 8."""
     packed = np.packbits(bits.astype(np.uint8), bitorder="little")
     return packed.tobytes()
+
+
+def constant_time_equal(left: bytes, right: bytes) -> bool:
+    """Compare two byte strings without leaking the first differing index.
+
+    Length mismatches return False immediately because the lengths are not
+    treated as secret. Equal-length inputs are scanned in full.
+    """
+    if len(left) != len(right):
+        return False
+    diff = 0
+    for a, b in zip(left, right):
+        diff |= a ^ b
+    return diff == 0
