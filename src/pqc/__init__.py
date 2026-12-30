@@ -8,6 +8,7 @@ paper ``paper/main.md``:
 * :mod:`pqc.ringlwe` - A Ring-LWE / Kyber-style CPA-secure KEM (toy).
 * :mod:`pqc.ntt`     - Negacyclic NTT prototype for polynomial products.
 * :mod:`pqc.compress` - ML-KEM style coefficient compression maps.
+* :mod:`pqc.encoding` - Toy repetition-code helpers used as an HQC teaching aid.
 * :mod:`pqc.utils`   - Sampling, rounding and encoding helpers.
 
 The goal is clarity and testability for research, not production use or
@@ -15,6 +16,7 @@ constant-time / side-channel resistance.
 """
 
 from .compress import compress, decompress
+from .encoding import majority_decode, repeat_encode
 from .hybrid import combine_secrets
 from .lwe import LWEParams, RegevPKE
 from .ntt import NegacyclicNTT
@@ -29,6 +31,8 @@ __all__ = [
     "NegacyclicNTT",
     "compress",
     "decompress",
+    "repeat_encode",
+    "majority_decode",
 ]
 
 __version__ = "0.1.0"

@@ -9,7 +9,17 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
 from ml.lwe_attack import run_experiment  # noqa: E402
 from ml.mlp import run_mlp_experiment  # noqa: E402
-from pqc import LWEParams, RegevPKE, RingLWEKEM, RingLWEParams, compress, decompress  # noqa: E402
+from pqc import (  # noqa: E402
+    LWEParams,
+    RegevPKE,
+    RingLWEKEM,
+    RingLWEParams,
+    compress,
+    decompress,
+    majority_decode,
+    repeat_encode,
+)
+from pqc.encoding import flip_indices  # noqa: E402
 from pqc.compress import max_compression_error  # noqa: E402
 
 
@@ -149,3 +159,15 @@ def test_ntt_roundtrip_and_multiply():
                 schoolbook[k - transform.n] -= a * b
     expected = [c % transform.q for c in schoolbook]
     assert transform.multiply(left, right) == expected
+
+
+def test_repetition_code_recovers_from_minority_flips():
+    bits = np.array([0, 1, 1, 0, 1], dtype=np.int64)
+    encoded = repeat_encode(bits, 5)
+    noisy = flip_indices(encoded, [1, 7, 22])
+    assert np.array_equal(majority_decode(noisy, 5), bits)
+    try:
+        repeat_encode(bits, 4)
+        raise AssertionError("even repeats must be rejected")
+    except ValueError:
+        pass

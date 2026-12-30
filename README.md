@@ -16,10 +16,12 @@ reference implementations and reproducible experiments.
 | `src/pqc/ringlwe.py` | Kyber-style Ring-LWE CPA-secure KEM (toy). |
 | `src/pqc/ntt.py` | Negacyclic NTT prototype for fast polynomial multiplication. |
 | `src/pqc/compress.py` | ML-KEM style coefficient compression and decompression. |
+| `src/pqc/encoding.py` | Toy repetition-code encode / majority-decode helpers. |
 | `src/pqc/utils.py` | Sampling (uniform, CBD, Gaussian), rounding, encoding. |
 | `paper/frontier-survey.md` | Survey of 2025-2026 frontier encryption: ML-KEM, HQC, CKKS/TFHE, QKD, and the role of AI. |
 | `paper/hybrid-kex.md` | Notes on hybrid classical plus post-quantum key exchange. |
 | `paper/ml-dsa.md` | Notes on ML-DSA signatures and migration constraints. |
+| `paper/hqc.md` | Notes on the HQC code-based KEM and why it is a lattice backup. |
 | `src/pqc/hybrid.py` | SHA-256 combiner for classical and post-quantum shared secrets. |
 | `src/ml/lwe_attack.py` | Decision-LWE dataset + logistic-regression distinguisher. |
 | `src/ml/mlp.py` | One-hidden-layer MLP distinguisher for the same dataset. |
@@ -28,6 +30,7 @@ reference implementations and reproducible experiments.
 | `experiments/ml_attack_sweep.py` | Distinguisher advantage vs. dimension `n`. |
 | `experiments/homomorphic_noise_budget.py` | Decryption success vs. number of XORed ciphertexts (noise budget). |
 | `experiments/mlp_attack.py` | MLP distinguisher accuracy on decision-LWE. |
+| `experiments/hqc_encoding.py` | Majority-decode demo for the toy repetition code. |
 | `tests/test_pqc.py` | Correctness tests for every primitive. |
 
 ## Research question
@@ -63,6 +66,9 @@ python experiments/homomorphic_noise_budget.py
 
 # 5. Stronger MLP distinguisher
 python experiments/mlp_attack.py
+
+# 6. Toy repetition-code decoding
+python experiments/hqc_encoding.py
 ```
 
 ### Minimal usage
